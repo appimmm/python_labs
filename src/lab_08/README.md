@@ -228,17 +228,6 @@ Student — словарь с четырьмя полями:
 | students_to_json | Сохраняет список записей в JSON |
 | students_from_json | Загружает JSON-массив и проверяет каждую запись |
 
-## Пример использования
-
-```python
-from src.lab_08.models import make_student, format_student
-from src.lab_08.serialize import students_to_json, students_from_json
-
-student = make_student("Иванов Иван Иванович", "2007-09-20", "БИВТ-26-6-1", 4)
-print(format_student(student))
-students_to_json([student], "data/lab_08/example.json")
-students = students_from_json("data/lab_08/example.json")
-```
 
 ## JSON до и после преобразования
 
