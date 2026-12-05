@@ -70,6 +70,15 @@ def student_to_dict(rec: dict) -> dict:
     return rec.copy()
 
 def student_from_dict(d: dict) -> dict:
-    """Проверяет словарь и создаёт новую запись Student с GPA типа float."""
-    validate_student(d)
-    return make_student(d["fio"], d["birthdate"], d["group"], d["gpa"])
+    """Создаёт проверенную запись, преобразуя строковый GPA в число."""
+    if not isinstance(d, dict):
+        raise ValueError("Student: запись должна быть словарём")
+    if set(d) != set(STUDENT_FIELDS):
+        raise ValueError("Student: нужны ровно ключи fio, birthdate, group, gpa")
+    rec = d.copy()
+    if isinstance(rec["gpa"], str):
+        try:
+            rec["gpa"] = float(rec["gpa"])
+        except ValueError:
+            raise ValueError("gpa: строка должна содержать число") from None
+    return make_student(rec["fio"], rec["birthdate"], rec["group"], rec["gpa"])
