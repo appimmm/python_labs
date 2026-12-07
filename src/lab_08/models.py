@@ -81,4 +81,4 @@ def student_from_dict(d: dict) -> dict:
             rec["gpa"] = float(rec["gpa"])
         except ValueError:
             raise ValueError("gpa: строка должна содержать число") from None
-    return make_student(rec["fio"], rec["birthdate"], rec["group"], rec["gpa"])
+    return make_student(rec["fio"], rec["birthdate"], rec["group"], rec["gpa"]) 
